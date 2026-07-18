@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", "Segoe UI", sans-serif;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Courier New", monospace;
+
+  --color-bg: #0a0e13;
+  --color-surface: #10161e;
+  --color-surface-2: #161e28;
+  --color-line: #1f2b38;
+  --color-blue: #3ddbff;
+  --color-blue-dim: #1c94b3;
+  --color-gold: #f2c94c;
+  --color-text: #e8eef2;
+  --color-muted: #7d92a1;
+  --color-danger: #ff6b6b;
+}
+
+html, body, #root { height: 100%; }
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  background-image:
+    linear-gradient(var(--color-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+  background-size: 42px 42px;
+  background-attachment: fixed;
+  background-position: center;
+}
+
+::selection { background: var(--color-blue); color: #0a0e13; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb { background: var(--color-line); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-blue-dim); }
+
+@keyframes pulse-node {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 2px var(--color-blue)); }
+  50% { opacity: 0.5; filter: drop-shadow(0 0 6px var(--color-blue)); }
+}
+.node-pulse { animation: pulse-node 2.2s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .node-pulse { animation: none; }
+}
