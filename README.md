@@ -12,8 +12,7 @@ Electrical Engineering students â€” especially first- and second-year students â
 
 ## b. Live URL
 
-**[Add your deployed Vercel URL here once deployed]**
-`https://your-project-name.vercel.app`
+**[CircuitMentor is live here](https://circuit-mentor-sage.vercel.app)**
 
 ## c. Features
 
@@ -71,11 +70,9 @@ Two more prompts build on this same persona:
 
 ## f. Screenshots
 
-_Add at least 3 screenshots here once the app is running, e.g.:_
-
 | Explain It | Practice Me | Study Library |
 |---|---|---|
-| ![Explain It](./screenshots/explain-it.png) | ![Practice Me](./screenshots/practice.png) | ![Library](./screenshots/library.png) |
+| ![Explain It](./screenshots/explain-it.png) | ![Practice Me](./screenshots/practice-me.png) | ![Reference Sheet](./screenshots/Reference-sheet.png) |
 
 ## g. How to run this project
 
