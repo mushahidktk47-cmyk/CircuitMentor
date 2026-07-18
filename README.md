@@ -72,7 +72,7 @@ Two more prompts build on this same persona:
 
 | Explain It | Practice Me | Study Library |
 |---|---|---|
-| ![Explain It](./screenshots/explain-it.png) | ![Practice Me](./screenshots/practice-me.png) | ![Reference Sheet](./screenshots/Reference-sheet.png) |
+| ![Explain It](./screenshots/explain-it.png) | ![Practice Me](./screenshots/practice-me.png) | ![Reference Sheet](./screenshots/reference-sheet.png) |
 
 ## g. How to run this project
 
