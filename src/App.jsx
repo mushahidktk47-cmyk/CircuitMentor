@@ -1,4 +1,5 @@
 import { Routes, Route } from "react-router-dom";
+import { Analytics } from "@vercel/analytics/react";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import Sidebar from "./components/Sidebar";
 import Login from "./pages/Login";
@@ -39,6 +40,7 @@ export default function App() {
   return (
     <AuthProvider>
       <Shell />
+      <Analytics />
     </AuthProvider>
   );
 }
