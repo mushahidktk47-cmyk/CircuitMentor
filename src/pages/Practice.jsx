@@ -44,19 +44,19 @@ export default function Practice() {
   }
 
   return (
-    <div className="max-w-2xl mx-auto p-5 md:p-8">
+    <div className="max-w-2xl mx-auto px-5 py-6 md:p-8">
       <h1 className="font-[var(--font-display)] text-2xl font-semibold">Practice Me</h1>
       <p className="text-sm text-[var(--color-muted)] mt-1">
         Pick a topic, get one question, and check your own answer before moving on.
       </p>
       <CircuitDivider label="practice" />
 
-      <div className="flex flex-wrap gap-2 mb-5">
+      <div className="flex flex-wrap gap-2.5 mb-7">
         {TOPICS.map((t) => (
           <button
             key={t.name}
             onClick={() => setTopic(t.name)}
-            className={`text-xs px-3 py-1.5 rounded-full border transition-colors ${
+            className={`text-sm px-3.5 py-2 rounded-full border transition-colors ${
               topic === t.name ? "text-[var(--color-blue)]" : "text-[var(--color-muted)]"
             }`}
             style={{
@@ -71,7 +71,7 @@ export default function Practice() {
       <button
         onClick={getQuestion}
         disabled={loadingQ}
-        className="flex items-center gap-2 px-4 py-2.5 rounded-md text-sm font-medium mb-5 disabled:opacity-50"
+        className="flex items-center gap-2 px-4 py-2.5 rounded-md text-sm font-medium mb-7 disabled:opacity-50"
         style={{ background: "var(--color-blue)", color: "#0a0e13" }}
       >
         {loadingQ ? <Loader2 size={15} className="animate-spin" /> : <RefreshCw size={15} />}
@@ -82,18 +82,18 @@ export default function Practice() {
 
       {question && (
         <div
-          className="p-4 rounded-lg border mb-4"
+          className="p-5 rounded-lg border mb-5"
           style={{ background: "var(--color-surface)", borderColor: "var(--color-line)" }}
         >
-          <p className="font-mono text-[10px] tracking-widest text-[var(--color-gold)] mb-2">
+          <p className="font-mono text-[10px] tracking-widest text-[var(--color-gold)] mb-2.5">
             QUESTION
           </p>
-          <p className="text-sm whitespace-pre-wrap">{question}</p>
+          <p className="text-sm whitespace-pre-wrap leading-relaxed">{question}</p>
         </div>
       )}
 
       {question && (
-        <div className="mb-4">
+        <div className="mb-5">
           <textarea
             value={answer}
             onChange={(e) => setAnswer(e.target.value)}
@@ -105,7 +105,7 @@ export default function Practice() {
           <button
             onClick={submitAnswer}
             disabled={loadingF}
-            className="mt-2 px-4 py-2 rounded-md text-sm font-medium border disabled:opacity-50"
+            className="mt-3 px-4 py-2.5 rounded-md text-sm font-medium border disabled:opacity-50"
             style={{ borderColor: "var(--color-line)" }}
           >
             {loadingF ? "Checking..." : "Check my answer"}
@@ -115,7 +115,7 @@ export default function Practice() {
 
       {feedback && (
         <div
-          className="p-4 rounded-lg border whitespace-pre-wrap text-sm"
+          className="p-5 rounded-lg border whitespace-pre-wrap text-sm leading-relaxed"
           style={{ background: "var(--color-surface-2)", borderColor: "var(--color-blue-dim)" }}
         >
           {feedback}
