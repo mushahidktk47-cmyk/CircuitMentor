@@ -63,12 +63,25 @@ async function callGemini(contents) {
   return text.trim();
 }
 
-// Turns a chat-style history [{role:'user'|'model', text}] into Gemini's format
+// Turns a chat-style history [{role:'user'|'model', text, image?:{mimeType,data}}]
+// into Gemini's format. `image.data` must be a raw base64 string (no data: prefix).
 function toGeminiContents(history) {
-  return history.map((m) => ({
-    role: m.role === "assistant" ? "model" : "user",
-    parts: [{ text: m.text }],
-  }));
+  return history.map((m) => {
+    const parts = [];
+    if (m.image) {
+      parts.push({
+        inlineData: { mimeType: m.image.mimeType, data: m.image.data },
+      });
+    }
+    // Gemini wants at least some text alongside an image; fall back to a
+    // generic prompt if the student only attached a photo with no caption.
+    const text = m.text || (m.image ? "Explain this circuit." : "");
+    parts.push({ text });
+    return {
+      role: m.role === "assistant" ? "model" : "user",
+      parts,
+    };
+  });
 }
 
 // Explain a concept/problem, with optional prior turns for follow-up questions
