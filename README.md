@@ -70,9 +70,10 @@ Two more prompts build on this same persona:
 
 ## f. Screenshots
 
+
 | Explain It | Practice Me | Study Library |
 |---|---|---|
-| ![Explain It](./screenshots/explain-it.png) | ![Practice Me](./screenshots/practice-me.png) | ![Reference Sheet](./screenshots/reference-sheet.png) |
+| ![Explain It](./screenshots/Explain-it.png) | ![Practice Me](./screenshots/Practice-me.png) | ![Reference Sheet](./screenshots/Reference-Sheet.png) |
 
 ## g. How to run this project
 
