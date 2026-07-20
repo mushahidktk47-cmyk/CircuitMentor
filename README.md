@@ -17,6 +17,7 @@ Electrical Engineering students — especially first- and second-year students �
 ## c. Features
 
 - **Explain It** — paste a paragraph, a concept name, or a numeric circuit problem; the AI tutor explains it in plain language with analogies, and solves numeric problems step by step with units.
+- **Upload a circuit photo** — attach a photo of a circuit diagram (up to 4MB) directly in Explain It, and the tutor reads and explains it the same way it would a typed problem.
 - **Follow-up conversation** — ask "explain that more simply" or "give me a real example" and the tutor remembers the full conversation, not just the last message.
 - **Save to Study Library** — save any explanation to a personal, permanent library backed by Firebase Firestore (per-account, private).
 - **Practice Me** — pick an EE topic, get an AI-generated practice question, submit your own answer, and get feedback on whether it's correct and why.
@@ -26,7 +27,7 @@ Electrical Engineering students — especially first- and second-year students �
 
 ## d. The AI feature
 
-The core AI feature is the **tutor persona** behind Explain It and Practice Me, powered by the **Gemini API** (`gemini-2.0-flash`). The system prompt is written specifically for this app and lives in `src/lib/gemini.js`:
+The core AI feature is the **tutor persona** behind Explain It and Practice Me, powered by the **Gemini API** (`gemini-flash-latest`). The system prompt is written specifically for this app and lives in `src/lib/gemini.js`:
 
 ```
 You are the tutor behind "CircuitMentor," an app for
@@ -63,7 +64,7 @@ Two more prompts build on this same persona:
 
 - **Frontend:** React + Vite, Tailwind CSS v4
 - **Auth & database:** Firebase Authentication (Google + anonymous) and Firestore
-- **AI model:** Google Gemini (`gemini-2.0-flash`) via the Generative Language API
+- **AI model:** Google Gemini (`gemini-flash-latest`) via the Generative Language API
 - **Icons:** lucide-react
 - **Hosting:** Vercel
 - **Built with the help of:** Claude (scaffolding, component structure, design system), Google AI Studio (Gemini API key + prompt testing)
